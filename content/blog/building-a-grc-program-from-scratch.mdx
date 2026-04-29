@@ -1,0 +1,67 @@
+---
+title: "Building a GRC Program from Scratch: Lessons from the Trenches"
+date: "2026-04-15"
+excerpt: "A practical guide to establishing a governance, risk management, and compliance program in an organization that has never had one. Real-world strategies from building GRC at scale."
+category: "GRC"
+readTime: "8 min"
+tags: ["grc", "nist-800-53", "compliance", "risk-management", "governance"]
+---
+
+## Why GRC Matters More Than Ever
+
+In today's threat landscape, having a robust GRC program isn't optional -- it's a business imperative. Organizations face increasing regulatory pressure, sophisticated cyber threats, and the challenge of securing cloud-native environments. A well-designed GRC program provides the framework to manage these challenges systematically rather than reactively.
+
+After spending years building and maturing GRC programs across healthcare and cloud environments, here are the key lessons I've learned.
+
+## Step 1: Assess Your Current State
+
+Before building anything, you need to understand where you stand. This means conducting a thorough gap assessment against relevant frameworks. For most organizations, this involves:
+
+- Mapping existing controls to NIST 800-53 or ISO 27001
+- Identifying critical assets and their risk profiles
+- Documenting current policies (or the lack thereof)
+- Interviewing stakeholders across IT, legal, and business units
+
+The goal isn't perfection -- it's visibility. You can't improve what you can't measure.
+
+## Step 2: Choose Your Framework(s) Wisely
+
+Not every organization needs FedRAMP. Not every organization needs SOC 2. The framework you choose should align with your business objectives, regulatory requirements, and customer expectations.
+
+### Common Framework Pairings
+
+- **Healthcare**: HIPAA + NIST 800-53 + HITRUST
+- **Government Contractors**: FedRAMP + FISMA + NIST RMF
+- **SaaS Companies**: SOC 2 + ISO 27001 + NIST CSF
+- **Financial Services**: PCI DSS + SOC 2 + COBIT
+
+In my experience at Optum, we mapped controls across NIST 800-53 and HIPAA simultaneously, which allowed us to satisfy multiple compliance requirements with a single control set.
+
+## Step 3: Build Your Documentation Foundation
+
+Documentation is the backbone of any GRC program. At minimum, you need:
+
+- System Security Plans (SSP)
+- Risk Assessment Reports
+- POA&M (Plan of Action and Milestones)
+- Security Assessment Reports (SAR)
+- Policies and Procedures
+
+The key insight here is to build templates that are reusable. When we developed standardized SSP templates at Optum, we reduced drafting time by 30% across the organization.
+
+## Step 4: Implement Continuous Monitoring
+
+Compliance isn't a point-in-time activity. You need continuous monitoring capabilities that include:
+
+- SIEM integration (Sentinel, Splunk, QRadar)
+- Automated control testing
+- Vulnerability scanning (Nessus, Qualys)
+- Regular access reviews and IAM governance
+
+## Step 5: Measure and Report
+
+Leadership needs visibility into your security posture. Build dashboards that translate technical controls into business risk metrics. Power BI has been invaluable for creating executive-level reporting that drives decision-making.
+
+## The Bottom Line
+
+Building a GRC program is a marathon, not a sprint. Start with the basics, iterate quickly, and always tie your security activities back to business value. The organizations that succeed at GRC are the ones that treat it as an enabler of business -- not a tax on it.
