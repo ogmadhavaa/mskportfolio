@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MSK - Resume Marketer & AI Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#9cff93",
+                        "primary-container": "#00fc40",
+                        "secondary": "#00bdfd",
+                        "tertiary": "#8af2ff",
+                        "surface": "#0e0e0f",
+                        "surface-container-low": "#131314",
+                        "surface-container": "#1a191b",
+                        "surface-container-high": "#201f21",
+                        "surface-container-highest": "#262627",
+                        "on-surface": "#ffffff",
+                        "on-surface-variant": "#adaaab",
+                        "on-primary": "#006413",
+                        "outline": "#767576",
+                        "outline-variant": "#484849",
+                    },
+                    fontFamily: {
+                        "space": ["Space Grotesk", "sans-serif"],
+                        "inter": ["Inter", "sans-serif"],
+                        "jetbrains": ["JetBrains Mono", "monospace"],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        * { border-radius: 0px !important; }
+        body { background: #0e0e0f; color: #fff; font-family: "Inter", sans-serif; }
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(circle, rgba(72,72,73,0.05) 1px, transparent 1px);
+            background-size: 24px 24px; pointer-events: none; z-index: 0;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #131314; }
+        ::-webkit-scrollbar-thumb { background: #484849; }
+        ::-webkit-scrollbar-thumb:hover { background: #767576; }
+
+        .panel { background: #131314; border: 1px solid rgba(72,72,73,0.2); }
+        .panel-header {
+            background: #1a191b; border-bottom: 1px solid rgba(72,72,73,0.2);
+            padding: 12px 16px; font-family: "JetBrains Mono", monospace;
+            font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+            color: #8af2ff; display: flex; align-items: center; gap: 8px;
+        }
+        .text-input {
+            background: #1a191b; border: 1px solid #484849; border-bottom: 2px solid #484849;
+            color: #fff; font-family: "Inter", sans-serif; padding: 10px 14px;
+            font-size: 14px; outline: none; transition: all 0.3s ease; width: 100%; resize: vertical;
+        }
+        .text-input:focus { border-bottom-color: #00bdfd; background: #201f21; }
+        .text-input::placeholder { color: #767576; font-family: "JetBrains Mono", monospace; font-size: 12px; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #9cff93 0%, #00fc40 100%);
+            color: #006413; border: none; font-family: "Space Grotesk", sans-serif;
+            font-weight: 700; font-size: 12px; text-transform: uppercase;
+            letter-spacing: 1px; padding: 10px 20px; cursor: pointer; transition: all 0.3s ease;
+        }
+        .btn-primary:hover { box-shadow: 0 0 20px rgba(156,255,147,0.4); transform: translateY(-1px); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .btn-secondary {
+            background: transparent; border: 1px solid #484849; color: #adaaab;
+            font-family: "JetBrains Mono", monospace; font-size: 11px;
+            text-transform: uppercase; letter-spacing: 0.5px; padding: 8px 16px;
+            cursor: pointer; transition: all 0.2s ease;
+        }
+        .btn-secondary:hover { border-color: #767576; color: #fff; }
+        .btn-secondary.active { background: rgba(156,255,147,0.1); border-color: #9cff93; color: #9cff93; }
+
+        .tag { background: #262627; border: 1px solid rgba(72,72,73,0.3); font-family: "JetBrains Mono", monospace; font-size: 10px; padding: 3px 8px; text-transform: uppercase; letter-spacing: 0.5px; display: inline-block; }
+        .tag-match { color: #9cff93; border-color: rgba(156,255,147,0.3); }
+        .tag-missing { color: #ff6b6b; border-color: rgba(255,107,107,0.3); }
+        .tag-partial { color: #ffb74d; border-color: rgba(255,183,77,0.3); }
+
+        .score-ring { width: 120px; height: 120px; position: relative; }
+        .score-ring svg { transform: rotate(-90deg); }
+        .score-ring .score-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        .drop-zone {
+            border: 2px dashed #484849; padding: 40px; text-align: center;
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .drop-zone:hover, .drop-zone.dragover { border-color: #9cff93; background: rgba(156,255,147,0.03); }
+
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        #authOverlay { position: fixed; inset: 0; z-index: 9999; background: #0e0e0f; display: flex; align-items: center; justify-content: center; }
+        #authOverlay.hidden { display: none; }
+
+        @media (max-width: 1023px) { .main-grid { grid-template-columns: 1fr !important; } }
+
+        /* Tab system */
+        .tab-bar { display: flex; gap: 0; border-bottom: 2px solid #484849; }
+        .tab-btn {
+            padding: 12px 24px; font-family: "JetBrains Mono", monospace; font-size: 12px;
+            text-transform: uppercase; letter-spacing: 1px; color: #adaaab; cursor: pointer;
+            transition: all 0.2s ease; border: none; background: transparent;
+            border-bottom: 2px solid transparent; margin-bottom: -2px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .tab-btn:hover { color: #fff; }
+        .tab-btn.active { color: #9cff93; border-bottom-color: #9cff93; }
+        .tab-btn.active-ai { color: #c084fc; border-bottom-color: #c084fc; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* AI Detector specific */
+        .ai-meter { height: 8px; background: #262627; width: 100%; overflow: hidden; }
+        .ai-meter-fill { height: 100%; transition: width 1s ease; }
+        .ai-signal {
+            background: #131314; border: 1px solid rgba(72,72,73,0.2);
+            padding: 12px 16px; transition: all 0.3s ease;
+        }
+        .ai-signal:hover { border-color: rgba(192,132,252,0.3); }
+        .highlight-ai {
+            background: rgba(192,132,252,0.15); border-bottom: 1px solid rgba(192,132,252,0.4);
+            padding: 0 2px;
+        }
+        .highlight-human {
+            background: rgba(156,255,147,0.1); border-bottom: 1px solid rgba(156,255,147,0.3);
+            padding: 0 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Overlay -->
+    <div id="authOverlay">
+        <div class="text-center">
+            <div class="font-space text-4xl font-bold text-primary mb-3">MSK</div>
+            <div class="font-jetbrains text-xs text-tertiary tracking-widest">AUTHENTICATING...</div>
+        </div>
+    </div>
+
+    <div id="mainContent" class="min-h-screen flex flex-col" style="display:none;">
+        <!-- Header -->
+        <header class="border-b border-outline-variant/20 bg-surface-container-low/50 backdrop-blur-sm sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-4">
+                        <a href="dashboard.html" class="font-space text-xl font-bold text-primary hover:text-primary-container transition-colors">MSK</a>
+                        <span class="font-jetbrains text-xs text-outline-variant tracking-widest hidden sm:inline">//</span>
+                        <span class="font-jetbrains text-xs text-tertiary tracking-widest hidden sm:inline">RESUME_MARKETER</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <a href="jobs.html" class="font-jetbrains text-xs text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 px-3 py-1.5 border border-outline-variant/20 bg-surface-container">
+                            <span class="material-symbols-outlined" style="font-size:14px;">work</span>
+                            JOBS
+                        </a>
+                        <a href="tracker.html" class="font-jetbrains text-xs text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 px-3 py-1.5 border border-outline-variant/20 bg-surface-container">
+                            <span class="material-symbols-outlined" style="font-size:14px;">assignment</span>
+                            TRACKER
+                        </a>
+                        <a href="dashboard.html" class="admin-only font-jetbrains text-xs text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 px-3 py-1.5 border border-outline-variant/20 bg-surface-container">
+                            <span class="material-symbols-outlined" style="font-size:14px;">dashboard</span>
+                            CMS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Bar -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+            <div class="tab-bar">
+                <button class="tab-btn active" onclick="switchTab('ats')">
+                    <span class="material-symbols-outlined" style="font-size:16px;">query_stats</span>
+                    ATS SCANNER
+                </button>
+                <button class="tab-btn" onclick="switchTab('ai')">
+                    <span class="material-symbols-outlined" style="font-size:16px;">psychology</span>
+                    AI DETECTOR
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB: ATS SCANNER -->
+        <div id="tabATS" class="tab-content active">
+        <div class="flex-1">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 main-grid">
+
+                    <!-- Left Column: Inputs -->
+                    <div class="space-y-4">
+                        <!-- Resume Upload -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="material-symbols-outlined" style="font-size:16px;">description</span>
+                                YOUR RESUME
+                            </div>
+                            <div class="p-4">
+                                <div id="dropZone" class="drop-zone mb-3" onclick="document.getElementById('fileInput').click()">
+                                    <span class="material-symbols-outlined text-outline-variant mb-2" style="font-size:36px;">cloud_upload</span>
+                                    <div class="font-jetbrains text-xs text-on-surface-variant mb-1">DROP PDF / DOCX HERE OR CLICK TO UPLOAD</div>
+                                    <div class="font-jetbrains text-xs text-outline">Supports .pdf and .docx files</div>
+                                    <input type="file" id="fileInput" accept=".pdf,.docx" style="display:none" onchange="handleFileUpload(event)">
+                                </div>
+                                <div class="font-jetbrains text-xs text-outline mb-2 text-center">— OR PASTE RESUME TEXT —</div>
+                                <textarea id="resumeText" class="text-input" rows="8" placeholder="paste_resume_content_here..."></textarea>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="font-jetbrains text-xs text-outline" id="resumeStatus">NO RESUME LOADED</span>
+                                    <button class="btn-secondary" onclick="clearResume()">CLEAR</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Description -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="material-symbols-outlined" style="font-size:16px;">work</span>
+                                TARGET JOB DESCRIPTION
+                            </div>
+                            <div class="p-4">
+                                <div class="flex gap-2 mb-3">
+                                    <button class="btn-secondary active" onclick="setJDSource('paste', this)" id="jdPasteBtn">PASTE</button>
+                                    <button class="btn-secondary" onclick="setJDSource('jobs', this)" id="jdJobsBtn">FROM JOBS DASHBOARD</button>
+                                </div>
+                                <div id="jdPasteArea">
+                                    <textarea id="jobDescription" class="text-input" rows="8" placeholder="paste_job_description_here..."></textarea>
+                                </div>
+                                <div id="jdJobsArea" style="display:none;">
+                                    <div id="savedJobsList" class="max-h-64 overflow-y-auto space-y-2">
+                                        <div class="text-center py-6 font-jetbrains text-xs text-outline">Loading jobs from dashboard cache...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scan Button -->
+                        <button class="btn-primary w-full flex items-center justify-center gap-2 py-4" onclick="runATSScore()" id="scoreBtn">
+                            <span class="material-symbols-outlined" style="font-size:18px;">query_stats</span>
+                            RUN ATS SCAN
+                        </button>
+                    </div>
+
+                    <!-- Right Column: Results -->
+                    <div id="scoreResults" style="display:none;" class="space-y-4 fade-in">
+                        <!-- Score Ring -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="material-symbols-outlined" style="font-size:16px;">speed</span>
+                                ATS COMPATIBILITY SCORE
+                            </div>
+                            <div class="p-6 flex items-center gap-8">
+                                <div class="score-ring">
+                                    <svg width="120" height="120" viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="52" fill="none" stroke="#262627" stroke-width="8"/>
+                                        <circle cx="60" cy="60" r="52" fill="none" stroke="#9cff93" stroke-width="8" stroke-dasharray="327" stroke-dashoffset="327" id="scoreArc" stroke-linecap="square"/>
+                                    </svg>
+                                    <div class="score-text">
+                                        <span class="font-space text-3xl font-bold text-primary" id="scoreValue">0</span>
+                                        <span class="font-jetbrains text-xs text-outline">/100</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="font-space text-lg font-semibold" id="scoreLabel">—</div>
+                                    <div class="font-inter text-sm text-on-surface-variant mt-1" id="scoreSummary">Run a scan to see your score</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Keyword Breakdown -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="material-symbols-outlined" style="font-size:16px;">key</span>
+                                KEYWORD ANALYSIS
+                            </div>
+                            <div class="p-4">
+                                <div class="mb-3">
+                                    <div class="font-jetbrains text-xs text-primary mb-2">MATCHED KEYWORDS</div>
+                                    <div id="matchedKeywords" class="flex flex-wrap gap-2">—</div>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="font-jetbrains text-xs text-red-400 mb-2">MISSING KEYWORDS</div>
+                                    <div id="missingKeywords" class="flex flex-wrap gap-2">—</div>
+                                </div>
+                                <div>
+                                    <div class="font-jetbrains text-xs text-yellow-400 mb-2">PARTIAL MATCHES</div>
+                                    <div id="partialKeywords" class="flex flex-wrap gap-2">—</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Format Checks -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="material-symbols-outlined" style="font-size:16px;">checklist</span>
+                                FORMAT & STRUCTURE
+                            </div>
+                            <div class="p-4">
+                                <div id="formatChecks" class="space-y-2">—</div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <span class="material-symbols-outlined" style="font-size:16px;">lightbulb</span>
+                                RECOMMENDATIONS
+                            </div>
+                            <div class="p-4">
+                                <div id="recommendations" class="space-y-3 font-inter text-sm text-on-surface-variant">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder when no results -->
+                    <div id="noResults" class="flex items-center justify-center">
+                        <div class="text-center py-20">
+                            <span class="material-symbols-outlined text-outline-variant mb-4" style="font-size:64px;">analytics</span>
+                            <div class="font-space text-lg text-on-surface-variant mb-2">Load your resume + job description</div>
+                            <div class="font-jetbrains text-xs text-outline">Then hit RUN ATS SCAN to see your compatibility score</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div><!-- /tabATS -->
+
+        <!-- TAB: AI DETECTOR -->
+        <div id="tabAI" class="tab-content">
+        <div class="flex-1">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 main-grid">
+
+                    <!-- Left: Input -->
+                    <div class="space-y-4">
+                        <!-- Text Input Panel -->
+                        <div class="panel">
+                            <div class="panel-header" style="color:#c084fc;">
+                                <span class="material-symbols-outlined" style="font-size:16px;">edit_note</span>
+                                PASTE CONTENT
+                            </div>
+                            <div class="p-4">
+                                <textarea id="aiInputText" class="text-input" rows="12" placeholder="paste_text_to_analyze..."></textarea>
+                                <div class="flex items-center justify-between mt-2">
+                                    <span class="font-jetbrains text-xs text-outline" id="aiWordCount">0 WORDS</span>
+                                    <button class="btn-secondary" onclick="clearAIInput()">CLEAR</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Upload Panel -->
+                        <div class="panel">
+                            <div class="panel-header" style="color:#c084fc;">
+                                <span class="material-symbols-outlined" style="font-size:16px;">upload_file</span>
+                                UPLOAD DOCUMENT
+                            </div>
+                            <div class="p-4">
+                                <div id="aiDropZone" class="drop-zone" onclick="document.getElementById('aiFileInput').click()" style="padding:24px;">
+                                    <span class="material-symbols-outlined text-outline-variant mb-2" style="font-size:28px;">cloud_upload</span>
+                                    <div class="font-jetbrains text-xs text-on-surface-variant mb-1">DROP PDF / DOCX HERE</div>
+                                    <div class="font-jetbrains text-xs text-outline">or click to browse</div>
+                                    <input type="file" id="aiFileInput" accept=".pdf,.docx" style="display:none" onchange="handleAIFileUpload(event)">
+                                </div>
+                                <span class="font-jetbrains text-xs text-outline mt-2 block" id="aiFileStatus"></span>
+                            </div>
+                        </div>
+
+                        <!-- Scan Button -->
+                        <button class="w-full flex items-center justify-center gap-2 py-4 font-space font-bold text-xs uppercase tracking-wider cursor-pointer transition-all" id="aiScanBtn" onclick="runAIDetection()" style="background:linear-gradient(135deg,#c084fc 0%,#a855f7 100%);color:#1a091f;border:none;letter-spacing:1px;">
+                            <span class="material-symbols-outlined" style="font-size:18px;">psychology</span>
+                            ANALYZE FOR AI CONTENT
+                        </button>
+                        <div class="font-jetbrains text-xs text-outline text-center" style="margin-top:-8px;">Minimum 50 words required for accurate analysis</div>
+                    </div>
+
+                    <!-- Right: Results -->
+                    <div id="aiResults" style="display:none;" class="space-y-4 fade-in">
+                        <!-- Overall Score -->
+                        <div class="panel">
+                            <div class="panel-header" style="color:#c084fc;">
+                                <span class="material-symbols-outlined" style="font-size:16px;">speed</span>
+                                AI PROBABILITY SCORE
+                            </div>
+                            <div class="p-6 flex items-center gap-8">
+                                <div class="score-ring">
+                                    <svg width="120" height="120" viewBox="0 0 120 120">
+                                        <circle cx="60" cy="60" r="52" fill="none" stroke="#262627" stroke-width="8"/>
+                                        <circle cx="60" cy="60" r="52" fill="none" stroke="#c084fc" stroke-width="8" stroke-dasharray="327" stroke-dashoffset="327" id="aiScoreArc" stroke-linecap="square"/>
+                                    </svg>
+                                    <div class="score-text">
+                                        <span class="font-space text-3xl font-bold" id="aiScoreValue" style="color:#c084fc;">0</span>
+                                        <span class="font-jetbrains text-xs text-outline">%</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="font-space text-lg font-semibold" id="aiScoreLabel">—</div>
+                                    <div class="font-inter text-sm text-on-surface-variant mt-1" id="aiScoreSummary">Paste or upload content to analyze</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Signal Breakdown -->
+                        <div class="panel">
+                            <div class="panel-header" style="color:#c084fc;">
+                                <span class="material-symbols-outlined" style="font-size:16px;">monitoring</span>
+                                SIGNAL BREAKDOWN
+                            </div>
+                            <div class="p-4 space-y-3" id="aiSignals">—</div>
+                        </div>
+
+                        <!-- Sentence Highlight -->
+                        <div class="panel">
+                            <div class="panel-header" style="color:#c084fc;">
+                                <span class="material-symbols-outlined" style="font-size:16px;">highlight</span>
+                                SENTENCE ANALYSIS
+                            </div>
+                            <div class="p-4">
+                                <div class="flex items-center gap-4 mb-3">
+                                    <span class="flex items-center gap-1 font-jetbrains text-xs"><span class="inline-block w-3 h-3" style="background:rgba(192,132,252,0.3);border:1px solid rgba(192,132,252,0.6);"></span> Likely AI</span>
+                                    <span class="flex items-center gap-1 font-jetbrains text-xs"><span class="inline-block w-3 h-3" style="background:rgba(156,255,147,0.15);border:1px solid rgba(156,255,147,0.4);"></span> Likely Human</span>
+                                </div>
+                                <div id="aiSentenceMap" class="font-inter text-sm leading-relaxed text-on-surface-variant max-h-96 overflow-y-auto">—</div>
+                            </div>
+                        </div>
+
+                        <!-- Tips -->
+                        <div class="panel">
+                            <div class="panel-header" style="color:#c084fc;">
+                                <span class="material-symbols-outlined" style="font-size:16px;">tips_and_updates</span>
+                                FINDINGS
+                            </div>
+                            <div class="p-4">
+                                <div id="aiFindings" class="space-y-3 font-inter text-sm text-on-surface-variant">—</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder -->
+                    <div id="aiNoResults" class="flex items-center justify-center">
+                        <div class="text-center py-20">
+                            <span class="material-symbols-outlined mb-4" style="font-size:64px;color:#c084fc;opacity:0.4;">psychology</span>
+                            <div class="font-space text-lg text-on-surface-variant mb-2">Paste text or upload a document</div>
+                            <div class="font-jetbrains text-xs text-outline">Then hit ANALYZE to detect AI-generated content</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div><!-- /tabAI -->
+
+        <!-- Footer -->
+        <footer class="border-t border-outline-variant/20 bg-surface-container-low/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between flex-wrap gap-4">
+                <div class="font-jetbrains text-xs text-on-surface-variant">© 2024 MSK // RESUME_MARKETER v1.0</div>
+                <div class="flex items-center gap-4">
+                    <div class="font-jetbrains text-xs text-outline">NO API NEEDED — 100% CLIENT-SIDE</div>
+                    <div id="footerTZ" class="font-jetbrains text-xs text-outline">TZ: —</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+    /* ═══════════════════════════════════════════
+       AUTH GUARD
+    ═══════════════════════════════════════════ */
+    (function authGuard() {
+        const overlay = document.getElementById('authOverlay');
+        const content = document.getElementById('mainContent');
+        const session = sessionStorage.getItem('msk_auth') || localStorage.getItem('msk_auth');
+        if (session) {
+            try {
+                const data = JSON.parse(session);
+                if (data.user) {
+                        overlay.classList.add('hidden');
+                        content.style.display = 'flex';
+                        if (data.role === 'recruiter') {
+                            document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
+                        }
+                        return;
+                    }
+            } catch(e) {}
+        }
+        window.location.href = 'login.html';
+    })();
+
+    /* ═══════════════════════════════════════════
+       STATE
+    ═══════════════════════════════════════════ */
+    let resumeContent = '';
+
+    /* ═══════════════════════════════════════════
+       FILE UPLOAD (PDF / DOCX)
+    ═══════════════════════════════════════════ */
+    const dropZone = document.getElementById('dropZone');
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('dragover'); handleFile(e.dataTransfer.files[0]); });
+
+    function handleFileUpload(e) { if (e.target.files[0]) handleFile(e.target.files[0]); }
+
+    async function handleFile(file) {
+        const status = document.getElementById('resumeStatus');
+        status.textContent = 'PARSING...';
+        status.style.color = '#00bdfd';
+        try {
+            if (file.name.endsWith('.pdf')) {
+                const arrayBuffer = await file.arrayBuffer();
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                let text = '';
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    text += content.items.map(item => item.str).join(' ') + '\n';
+                }
+                resumeContent = text.trim();
+            } else if (file.name.endsWith('.docx')) {
+                const arrayBuffer = await file.arrayBuffer();
+                const result = await mammoth.extractRawText({ arrayBuffer });
+                resumeContent = result.value.trim();
+            } else {
+                status.textContent = 'UNSUPPORTED FORMAT'; status.style.color = '#ff6b6b'; return;
+            }
+            document.getElementById('resumeText').value = resumeContent;
+            status.textContent = `LOADED: ${file.name} (${resumeContent.split(/\s+/).length} words)`;
+            status.style.color = '#9cff93';
+        } catch (err) {
+            status.textContent = 'PARSE ERROR: ' + err.message; status.style.color = '#ff6b6b';
+        }
+    }
+
+    function clearResume() {
+        resumeContent = '';
+        document.getElementById('resumeText').value = '';
+        document.getElementById('resumeStatus').textContent = 'NO RESUME LOADED';
+        document.getElementById('resumeStatus').style.color = '#767576';
+    }
+
+    document.getElementById('resumeText').addEventListener('input', function() { resumeContent = this.value; });
+
+    /* ═══════════════════════════════════════════
+       JOB DESCRIPTION SOURCE
+    ═══════════════════════════════════════════ */
+    function setJDSource(source) {
+        document.getElementById('jdPasteArea').style.display = source === 'paste' ? 'block' : 'none';
+        document.getElementById('jdJobsArea').style.display = source === 'jobs' ? 'block' : 'none';
+        document.getElementById('jdPasteBtn').classList.toggle('active', source === 'paste');
+        document.getElementById('jdJobsBtn').classList.toggle('active', source === 'jobs');
+        if (source === 'jobs') loadJobsFromCache();
+    }
+
+    function loadJobsFromCache() {
+        const cached = localStorage.getItem('msk_jobs_cache');
+        const list = document.getElementById('savedJobsList');
+        if (!cached) {
+            list.innerHTML = '<div class="text-center py-6 font-jetbrains text-xs text-outline">No cached jobs. Visit the Jobs Dashboard first to load listings.</div>';
+            return;
+        }
+        try {
+            const { jobs } = JSON.parse(cached);
+            if (!jobs || !jobs.length) { list.innerHTML = '<div class="text-center py-6 font-jetbrains text-xs text-outline">No jobs in cache.</div>'; return; }
+            list.innerHTML = jobs.slice(0, 20).map((job, i) => `
+                <div class="p-3 bg-surface-container-high border border-outline-variant/20 cursor-pointer hover:border-primary/50 transition-colors" onclick="selectJobFromCache(${i})">
+                    <div class="font-space text-sm font-semibold text-on-surface">${escapeHtml(job.job_title || 'Untitled')}</div>
+                    <div class="font-inter text-xs text-secondary mt-0.5">${escapeHtml(job.employer_name || '')}</div>
+                    <div class="font-jetbrains text-xs text-outline mt-1">${escapeHtml((job.job_city || '') + (job.job_state ? ', ' + job.job_state : ''))}</div>
+                </div>
+            `).join('');
+        } catch(e) { list.innerHTML = '<div class="text-center py-6 font-jetbrains text-xs text-red-400">Error loading cached jobs.</div>'; }
+    }
+
+    function selectJobFromCache(index) {
+        const cached = JSON.parse(localStorage.getItem('msk_jobs_cache'));
+        const job = cached.jobs[index];
+        if (job) {
+            document.getElementById('jobDescription').value = [
+                'Title: ' + job.job_title,
+                'Company: ' + job.employer_name,
+                'Location: ' + (job.job_city || '') + ', ' + (job.job_state || ''),
+                'Type: ' + (job.job_employment_type || ''),
+                '', job.job_description || 'No description available.'
+            ].join('\n');
+            setJDSource('paste');
+        }
+    }
+
+    function getResume() { return document.getElementById('resumeText').value.trim() || resumeContent; }
+    function getJD() { return document.getElementById('jobDescription').value.trim(); }
+
+    /* ═══════════════════════════════════════════
+       ATS SCORING ENGINE
+    ═══════════════════════════════════════════ */
+    function runATSScore() {
+        const resume = getResume();
+        const jd = getJD();
+        if (!resume) return alert('Please load or paste your resume first.');
+        if (!jd) return alert('Please provide a job description.');
+
+        document.getElementById('scoreResults').style.display = 'block';
+        document.getElementById('noResults').style.display = 'none';
+
+        const resumeLower = resume.toLowerCase();
+        const jdLower = jd.toLowerCase();
+
+        // Stop words to filter out
+        const stopWords = new Set(['the','a','an','is','are','was','were','be','been','being','have','has','had','do','does','did','will','would','could','should','may','might','shall','can','need','dare','ought','used','to','of','in','for','on','with','at','by','from','as','into','through','during','before','after','above','below','between','under','again','further','then','once','here','there','when','where','why','how','all','each','every','both','few','more','most','other','some','such','no','nor','not','only','own','same','so','than','too','very','just','because','but','and','or','if','while','about','against','which','this','that','these','those','am','it','its','my','your','we','they','them','their','what','who','whom','up','out','off','over','any','also','our','you','i','me','he','she','her','him','his','job','work','working','required','requirements','experience','years','ability','strong','excellent','knowledge','skills','must','including','etc','well','within','across','ensure','support','provide','develop','manage','team','role','position','company','join','looking','ideal','candidate','responsible','responsibilities','qualifications','minimum','preferred','plus','bonus','equal','opportunity','employer']);
+
+        // Extract meaningful JD keywords
+        const jdWords = jdLower.match(/[a-z][a-z-]+/g) || [];
+        const jdFreq = {};
+        jdWords.forEach(w => { if (!stopWords.has(w) && w.length > 2) jdFreq[w] = (jdFreq[w] || 0) + 1; });
+
+        const sortedKeywords = Object.entries(jdFreq).sort((a, b) => b[1] - a[1]).slice(0, 40);
+        const matched = [], missing = [], partial = [];
+
+        sortedKeywords.forEach(([word, freq]) => {
+            if (freq < 2 && word.length < 5) return;
+            if (resumeLower.includes(word)) {
+                matched.push(word);
+            } else {
+                const stem = word.slice(0, Math.max(4, word.length - 2));
+                if (resumeLower.includes(stem)) partial.push(word);
+                else missing.push(word);
+            }
+        });
+
+        // Score calculation
+        const totalKw = matched.length + missing.length + partial.length;
+        let kwScore = totalKw > 0 ? ((matched.length + partial.length * 0.5) / totalKw) * 100 : 0;
+
+        // Format checks
+        const hasEmail = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(resume);
+        const hasPhone = /[\d()+-]{10,}/.test(resume);
+        const hasLinkedIn = /linkedin/i.test(resume);
+        const wordCount = resume.split(/\s+/).length;
+        const hasActionVerbs = /\b(led|managed|developed|implemented|created|designed|built|optimized|improved|delivered|launched|established|coordinated|analyzed|spearheaded)\b/i.test(resume);
+        const hasNumbers = /\d+%|\$[\d,]+|\d+ (years|months|projects|clients|team)/i.test(resume);
+        const hasSections = /\b(experience|education|skills|summary|certifications?|projects?)\b/i.test(resume);
+
+        const checks = [
+            { label: 'Contact Email', pass: hasEmail },
+            { label: 'Phone Number', pass: hasPhone },
+            { label: 'LinkedIn Profile', pass: hasLinkedIn },
+            { label: 'Word Count (300-800 ideal)', pass: wordCount >= 300 && wordCount <= 800, info: wordCount + ' words' },
+            { label: 'Action Verbs Used', pass: hasActionVerbs },
+            { label: 'Quantified Achievements', pass: hasNumbers },
+            { label: 'Clear Section Headers', pass: hasSections },
+        ];
+
+        const fmtScore = (checks.filter(c => c.pass).length / checks.length) * 100;
+        const totalScore = Math.round(kwScore * 0.7 + fmtScore * 0.3);
+
+        // Render score ring
+        const arc = document.getElementById('scoreArc');
+        arc.style.transition = 'stroke-dashoffset 1s ease';
+        arc.style.strokeDashoffset = 327 - (327 * totalScore / 100);
+        arc.style.stroke = totalScore >= 75 ? '#9cff93' : totalScore >= 50 ? '#ffb74d' : '#ff6b6b';
+
+        document.getElementById('scoreValue').textContent = totalScore;
+        document.getElementById('scoreLabel').textContent = totalScore >= 75 ? 'Strong Match' : totalScore >= 50 ? 'Moderate Match' : 'Needs Work';
+        document.getElementById('scoreLabel').style.color = totalScore >= 75 ? '#9cff93' : totalScore >= 50 ? '#ffb74d' : '#ff6b6b';
+        document.getElementById('scoreSummary').textContent = `Keyword match: ${Math.round(kwScore)}% | Format: ${Math.round(fmtScore)}%`;
+
+        // Render keywords
+        document.getElementById('matchedKeywords').innerHTML = matched.length ? matched.map(w => `<span class="tag tag-match">${w}</span>`).join('') : '<span class="font-jetbrains text-xs text-outline">None found</span>';
+        document.getElementById('missingKeywords').innerHTML = missing.length ? missing.map(w => `<span class="tag tag-missing">${w}</span>`).join('') : '<span class="font-jetbrains text-xs text-primary">None — great!</span>';
+        document.getElementById('partialKeywords').innerHTML = partial.length ? partial.map(w => `<span class="tag tag-partial">${w}</span>`).join('') : '<span class="font-jetbrains text-xs text-outline">None</span>';
+
+        // Render format checks
+        document.getElementById('formatChecks').innerHTML = checks.map(c => `
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined" style="font-size:18px;color:${c.pass ? '#9cff93' : '#ff6b6b'};">${c.pass ? 'check_circle' : 'cancel'}</span>
+                <span class="font-inter text-sm text-on-surface-variant">${c.label}</span>
+                ${c.info ? `<span class="font-jetbrains text-xs text-outline ml-auto">${c.info}</span>` : ''}
+            </div>
+        `).join('');
+
+        // Recommendations
+        const recs = [];
+        if (missing.length > 5) recs.push('Your resume is missing several key terms from the job description. Try incorporating these naturally: <strong class="text-red-400">' + missing.slice(0, 5).join(', ') + '</strong>.');
+        else if (missing.length > 0) recs.push('A few keywords are missing. Consider adding: <strong class="text-red-400">' + missing.join(', ') + '</strong>.');
+        if (!hasNumbers) recs.push('Add quantified achievements (percentages, dollar amounts, team sizes) to strengthen your impact statements.');
+        if (!hasActionVerbs) recs.push('Start bullet points with strong action verbs like "Led", "Implemented", "Optimized", or "Delivered".');
+        if (!hasLinkedIn) recs.push('Include your LinkedIn profile URL in the contact section.');
+        if (wordCount < 300) recs.push('Your resume seems short (' + wordCount + ' words). Consider adding more detail about your accomplishments.');
+        if (wordCount > 800) recs.push('Your resume is quite long (' + wordCount + ' words). Consider trimming less relevant experience to keep it focused.');
+        if (totalScore >= 75) recs.push('Your resume is a strong match for this role. Focus on the missing keywords above to push it even higher.');
+        if (recs.length === 0) recs.push('Your resume looks well-optimized for this job. Great work!');
+
+        document.getElementById('recommendations').innerHTML = recs.map(r => `<div class="flex gap-2"><span class="material-symbols-outlined text-secondary flex-shrink-0" style="font-size:16px;margin-top:2px;">arrow_right</span><span>${r}</span></div>`).join('');
+    }
+
+    /* ═══════════════════════════════════════════
+       UTILITIES
+    ═══════════════════════════════════════════ */
+    function escapeHtml(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
+
+    /* ═══════════════════════════════════════════
+       TAB SWITCHING
+    ═══════════════════════════════════════════ */
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active', 'active-ai'); });
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        if (tab === 'ats') {
+            document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            document.getElementById('tabATS').classList.add('active');
+        } else {
+            document.querySelectorAll('.tab-btn')[1].classList.add('active', 'active-ai');
+            document.getElementById('tabAI').classList.add('active');
+        }
+    }
+
+    /* ═══════════════════════════════════════════
+       AI DETECTOR — FILE HANDLING
+    ═══════════════════════════════════════════ */
+    (function() {
+        const dz = document.getElementById('aiDropZone');
+        if (!dz) return;
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+        dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); handleAIFile(e.dataTransfer.files[0]); });
+    })();
+
+    function handleAIFileUpload(e) { if (e.target.files[0]) handleAIFile(e.target.files[0]); }
+
+    async function handleAIFile(file) {
+        const status = document.getElementById('aiFileStatus');
+        status.textContent = 'PARSING...'; status.style.color = '#00bdfd';
+        try {
+            let text = '';
+            if (file.name.endsWith('.pdf')) {
+                const ab = await file.arrayBuffer();
+                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                const pdf = await pdfjsLib.getDocument({ data: ab }).promise;
+                for (let i = 1; i <= pdf.numPages; i++) {
+                    const pg = await pdf.getPage(i);
+                    const c = await pg.getTextContent();
+                    text += c.items.map(item => item.str).join(' ') + '\n';
+                }
+            } else if (file.name.endsWith('.docx')) {
+                const ab = await file.arrayBuffer();
+                const result = await mammoth.extractRawText({ arrayBuffer: ab });
+                text = result.value;
+            } else {
+                status.textContent = 'UNSUPPORTED FORMAT'; status.style.color = '#ff6b6b'; return;
+            }
+            document.getElementById('aiInputText').value = text.trim();
+            updateAIWordCount();
+            status.textContent = `LOADED: ${file.name}`;
+            status.style.color = '#9cff93';
+        } catch(err) {
+            status.textContent = 'PARSE ERROR: ' + err.message; status.style.color = '#ff6b6b';
+        }
+    }
+
+    function clearAIInput() {
+        document.getElementById('aiInputText').value = '';
+        document.getElementById('aiWordCount').textContent = '0 WORDS';
+        document.getElementById('aiFileStatus').textContent = '';
+    }
+
+    function updateAIWordCount() {
+        const t = document.getElementById('aiInputText').value.trim();
+        const wc = t ? t.split(/\s+/).length : 0;
+        document.getElementById('aiWordCount').textContent = wc + ' WORDS';
+    }
+    document.getElementById('aiInputText')?.addEventListener('input', updateAIWordCount);
+
+    /* ═══════════════════════════════════════════
+       AI DETECTION ENGINE (Client-Side Heuristics)
+    ═══════════════════════════════════════════ */
+    function runAIDetection() {
+        const text = document.getElementById('aiInputText').value.trim();
+        if (!text) return alert('Please paste or upload content to analyze.');
+        const words = text.split(/\s+/);
+        if (words.length < 50) return alert('Please provide at least 50 words for accurate analysis.');
+
+        document.getElementById('aiResults').style.display = 'block';
+        document.getElementById('aiNoResults').style.display = 'none';
+
+        const sentences = splitSentences(text);
+        const signals = analyzeSignals(text, words, sentences);
+        const sentenceScores = scoreSentences(sentences);
+        const overallScore = computeOverallScore(signals);
+
+        renderAIResults(overallScore, signals, sentences, sentenceScores);
+    }
+
+    function splitSentences(text) {
+        // Split on sentence-ending punctuation followed by space/newline or end
+        return text.split(/(?<=[.!?])\s+/).filter(s => s.trim().length > 0);
+    }
+
+    function analyzeSignals(text, words, sentences) {
+        const signals = {};
+
+        // 1. Sentence Length Uniformity
+        const sentLengths = sentences.map(s => s.split(/\s+/).length);
+        const avgLen = sentLengths.reduce((a,b) => a+b, 0) / sentLengths.length;
+        const variance = sentLengths.reduce((sum, l) => sum + Math.pow(l - avgLen, 2), 0) / sentLengths.length;
+        const stdDev = Math.sqrt(variance);
+        const cv = avgLen > 0 ? stdDev / avgLen : 0;
+        // Low coefficient of variation = uniform = AI-like
+        signals.sentenceUniformity = {
+            label: 'Sentence Length Uniformity',
+            desc: cv < 0.3 ? 'Very uniform sentence lengths — typical of AI' : cv < 0.5 ? 'Moderately uniform' : 'Natural variation in length',
+            score: cv < 0.25 ? 95 : cv < 0.35 ? 75 : cv < 0.5 ? 45 : cv < 0.65 ? 25 : 10,
+            raw: `CV: ${cv.toFixed(2)}, Avg: ${avgLen.toFixed(1)} words`
+        };
+
+        // 2. Vocabulary Diversity (Type-Token Ratio)
+        const lowerWords = words.map(w => w.toLowerCase().replace(/[^a-z']/g, '')).filter(w => w.length > 1);
+        const unique = new Set(lowerWords);
+        const ttr = lowerWords.length > 0 ? unique.size / lowerWords.length : 0;
+        // AI tends to use a narrower vocabulary relative to length
+        signals.vocabDiversity = {
+            label: 'Vocabulary Diversity',
+            desc: ttr < 0.35 ? 'Low diversity — repetitive vocabulary' : ttr < 0.5 ? 'Moderate diversity' : 'Rich, varied vocabulary',
+            score: ttr < 0.3 ? 85 : ttr < 0.4 ? 65 : ttr < 0.5 ? 40 : ttr < 0.6 ? 20 : 10,
+            raw: `TTR: ${ttr.toFixed(3)} (${unique.size} unique / ${lowerWords.length} total)`
+        };
+
+        // 3. Transition/Filler Overuse
+        const transitions = ['furthermore','moreover','additionally','consequently','nevertheless',
+            'in conclusion','overall','therefore','however','in addition','as a result',
+            'on the other hand','it is important to note','it is worth noting',
+            'in today\'s world','in the realm of','plays a crucial role',
+            'it is essential','navigating the','leveraging','delve','tapestry',
+            'multifaceted','holistic','paradigm','synergy','robust','streamline',
+            'comprehensive','innovative','cutting-edge','game-changer','landscape'];
+        const textLower = text.toLowerCase();
+        let transCount = 0;
+        const foundTransitions = [];
+        transitions.forEach(t => {
+            const regex = new RegExp('\\b' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
+            const matches = textLower.match(regex);
+            if (matches) { transCount += matches.length; foundTransitions.push(t); }
+        });
+        const transDensity = (transCount / sentences.length) * 100;
+        signals.transitionOveruse = {
+            label: 'AI Buzzword Density',
+            desc: transCount > 5 ? `High use of AI-typical phrases: "${foundTransitions.slice(0,3).join('", "')}"` : transCount > 2 ? 'Some AI-typical phrasing detected' : 'Low use of AI buzzwords',
+            score: transDensity > 30 ? 95 : transDensity > 15 ? 75 : transDensity > 8 ? 50 : transDensity > 3 ? 25 : 5,
+            raw: `${transCount} occurrences in ${sentences.length} sentences`
+        };
+
+        // 4. Paragraph Opening Repetition
+        const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0);
+        const openers = paragraphs.map(p => {
+            const firstWords = p.trim().split(/\s+/).slice(0, 3).join(' ').toLowerCase();
+            return firstWords;
+        });
+        const openerSet = new Set(openers);
+        const openerRepeat = paragraphs.length > 1 ? 1 - (openerSet.size / openers.length) : 0;
+        signals.paragraphOpeners = {
+            label: 'Paragraph Opening Variety',
+            desc: openerRepeat > 0.4 ? 'Repetitive paragraph openings' : openerRepeat > 0.2 ? 'Some repetition in openings' : 'Good variety in openings',
+            score: openerRepeat > 0.5 ? 85 : openerRepeat > 0.3 ? 60 : openerRepeat > 0.15 ? 35 : 10,
+            raw: `${openerSet.size} unique / ${openers.length} paragraphs`
+        };
+
+        // 5. Avg Sentence Complexity (comma-per-sentence as proxy)
+        const commaCount = sentences.map(s => (s.match(/,/g) || []).length);
+        const avgComma = commaCount.reduce((a,b)=>a+b,0) / sentences.length;
+        // AI tends to produce consistently medium-length sentences with regular comma usage
+        const commaVariance = commaCount.reduce((sum, c) => sum + Math.pow(c - avgComma, 2), 0) / commaCount.length;
+        const commaCV = avgComma > 0 ? Math.sqrt(commaVariance) / avgComma : 0;
+        signals.punctuationPattern = {
+            label: 'Punctuation Regularity',
+            desc: commaCV < 0.5 ? 'Very regular comma patterns — mechanical feel' : 'Natural punctuation variation',
+            score: commaCV < 0.3 ? 80 : commaCV < 0.5 ? 55 : commaCV < 0.8 ? 30 : 10,
+            raw: `Avg commas/sentence: ${avgComma.toFixed(1)}, CV: ${commaCV.toFixed(2)}`
+        };
+
+        // 6. Passive Voice Density
+        const passivePatterns = /\b(is|are|was|were|been|being|be)\s+(being\s+)?\w+ed\b/gi;
+        const passiveMatches = text.match(passivePatterns) || [];
+        const passivePct = (passiveMatches.length / sentences.length) * 100;
+        signals.passiveVoice = {
+            label: 'Passive Voice Usage',
+            desc: passivePct > 30 ? 'Heavy passive voice — common in AI output' : passivePct > 15 ? 'Moderate passive voice' : 'Active voice dominant',
+            score: passivePct > 40 ? 80 : passivePct > 25 ? 60 : passivePct > 15 ? 35 : passivePct > 8 ? 20 : 5,
+            raw: `${passiveMatches.length} passive constructions (${passivePct.toFixed(0)}% of sentences)`
+        };
+
+        // 7. Hedging Language
+        const hedges = ['may','might','could','possibly','potentially','perhaps','generally',
+            'typically','tends to','it seems','it appears','in some cases','to some extent',
+            'it is possible','arguably'];
+        let hedgeCount = 0;
+        hedges.forEach(h => {
+            const r = new RegExp('\\b' + h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'gi');
+            const m = textLower.match(r);
+            if (m) hedgeCount += m.length;
+        });
+        const hedgeDensity = (hedgeCount / words.length) * 100;
+        signals.hedging = {
+            label: 'Hedging Language',
+            desc: hedgeDensity > 3 ? 'Excessive hedging — AI tends to over-qualify statements' : hedgeDensity > 1.5 ? 'Moderate hedging' : 'Confident, direct language',
+            score: hedgeDensity > 4 ? 80 : hedgeDensity > 2.5 ? 60 : hedgeDensity > 1.5 ? 35 : hedgeDensity > 0.5 ? 15 : 5,
+            raw: `${hedgeCount} hedges in ${words.length} words (${hedgeDensity.toFixed(1)}%)`
+        };
+
+        return signals;
+    }
+
+    function scoreSentences(sentences) {
+        return sentences.map(s => {
+            let score = 0;
+            let factors = 0;
+            const words = s.split(/\s+/);
+            const sLower = s.toLowerCase();
+
+            // Length: very uniform mid-range sentences = AI
+            if (words.length >= 15 && words.length <= 25) { score += 60; } else if (words.length < 8 || words.length > 40) { score += 15; } else { score += 40; }
+            factors++;
+
+            // AI buzzwords
+            const aiWords = ['furthermore','moreover','additionally','consequently','nevertheless',
+                'it is important','it is worth','in today\'s','crucial','essential',
+                'comprehensive','innovative','robust','leveraging','delve','multifaceted',
+                'holistic','paradigm','streamline','cutting-edge','landscape','navigate'];
+            if (aiWords.some(w => sLower.includes(w))) { score += 85; factors++; }
+
+            // Starts with common AI patterns
+            if (/^(In conclusion|Overall|Furthermore|Moreover|Additionally|However,|It is|This is|One of the)/i.test(s)) { score += 70; factors++; }
+
+            // Has specific/unique details (numbers, names, places) = more human
+            if (/\d{4}|\$[\d,]+|\d+%|[A-Z][a-z]+ [A-Z][a-z]+/.test(s)) { score -= 20; factors++; }
+
+            // Contractions = more human
+            if (/\b(I'm|don't|can't|won't|didn't|isn't|aren't|wasn't|we're|they're|it's|I've|I'd)\b/.test(s)) { score -= 25; factors++; }
+
+            // First person casual = human
+            if (/\b(I think|I believe|I feel|honestly|frankly|basically|literally)\b/i.test(s)) { score -= 30; factors++; }
+
+            return Math.max(0, Math.min(100, factors > 0 ? score / factors : 30));
+        });
+    }
+
+    function computeOverallScore(signals) {
+        const weights = {
+            sentenceUniformity: 0.2,
+            vocabDiversity: 0.15,
+            transitionOveruse: 0.25,
+            paragraphOpeners: 0.1,
+            punctuationPattern: 0.1,
+            passiveVoice: 0.1,
+            hedging: 0.1
+        };
+        let total = 0, wSum = 0;
+        Object.keys(signals).forEach(k => {
+            const w = weights[k] || 0.1;
+            total += signals[k].score * w;
+            wSum += w;
+        });
+        return Math.round(total / wSum);
+    }
+
+    function renderAIResults(score, signals, sentences, sentenceScores) {
+        // Score ring
+        const arc = document.getElementById('aiScoreArc');
+        arc.style.transition = 'stroke-dashoffset 1s ease';
+        arc.style.strokeDashoffset = 327 - (327 * score / 100);
+        arc.style.stroke = score >= 70 ? '#ff6b6b' : score >= 40 ? '#ffb74d' : '#9cff93';
+
+        document.getElementById('aiScoreValue').textContent = score;
+        document.getElementById('aiScoreValue').style.color = score >= 70 ? '#ff6b6b' : score >= 40 ? '#ffb74d' : '#9cff93';
+
+        const label = score >= 80 ? 'Highly Likely AI' : score >= 60 ? 'Likely AI-Generated' : score >= 40 ? 'Mixed / Uncertain' : score >= 20 ? 'Likely Human-Written' : 'Highly Likely Human';
+        document.getElementById('aiScoreLabel').textContent = label;
+        document.getElementById('aiScoreLabel').style.color = score >= 70 ? '#ff6b6b' : score >= 40 ? '#ffb74d' : '#9cff93';
+        document.getElementById('aiScoreSummary').textContent = `Based on ${Object.keys(signals).length} heuristic signals analyzed client-side`;
+
+        // Signals
+        const sigHTML = Object.values(signals).map(sig => {
+            const color = sig.score >= 70 ? '#ff6b6b' : sig.score >= 40 ? '#ffb74d' : '#9cff93';
+            return `
+                <div class="ai-signal">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-space text-sm font-semibold">${sig.label}</span>
+                        <span class="font-jetbrains text-xs" style="color:${color};">${sig.score}%</span>
+                    </div>
+                    <div class="ai-meter"><div class="ai-meter-fill" style="width:${sig.score}%;background:${color};"></div></div>
+                    <div class="font-inter text-xs text-on-surface-variant mt-2">${sig.desc}</div>
+                    <div class="font-jetbrains text-xs text-outline mt-1">${sig.raw}</div>
+                </div>`;
+        }).join('');
+        document.getElementById('aiSignals').innerHTML = sigHTML;
+
+        // Sentence map
+        const mapHTML = sentences.map((s, i) => {
+            const sc = sentenceScores[i] || 0;
+            const cls = sc >= 55 ? 'highlight-ai' : sc <= 30 ? 'highlight-human' : '';
+            return `<span class="${cls}" title="AI confidence: ${Math.round(sc)}%">${escapeHtml(s)} </span>`;
+        }).join('');
+        document.getElementById('aiSentenceMap').innerHTML = mapHTML;
+
+        // Findings
+        const findings = [];
+        const sigArr = Object.values(signals).sort((a,b) => b.score - a.score);
+        if (score >= 60) {
+            findings.push('This text exhibits multiple characteristics commonly associated with AI-generated content.');
+            sigArr.slice(0, 3).forEach(s => {
+                if (s.score >= 50) findings.push(`<strong style="color:#c084fc;">${s.label}:</strong> ${s.desc}`);
+            });
+        } else if (score >= 35) {
+            findings.push('This text shows a mix of AI-like and human-like characteristics. It may have been AI-generated and then edited, or written by a human with a formal style.');
+        } else {
+            findings.push('This text appears to be primarily human-written, showing natural variation in sentence structure and vocabulary.');
+        }
+        findings.push('<span class="text-outline" style="font-size:11px;">Note: This is a heuristic analysis only. Client-side detection cannot match dedicated AI classifiers. Use as a screening tool, not a definitive judgment.</span>');
+
+        document.getElementById('aiFindings').innerHTML = findings.map(f =>
+            `<div class="flex gap-2"><span class="material-symbols-outlined flex-shrink-0" style="font-size:16px;margin-top:2px;color:#c084fc;">arrow_right</span><span>${f}</span></div>`
+        ).join('');
+    }
+
+    /* ═══════════════════════════════════════════
+       TIMEZONE
+    ═══════════════════════════════════════════ */
+    (function() {
+        const el = document.getElementById('footerTZ');
+        if (!el) return;
+        const now = new Date();
+        const offsetMin = now.getTimezoneOffset();
+        const sign = offsetMin <= 0 ? '+' : '-';
+        const absH = Math.floor(Math.abs(offsetMin) / 60);
+        const absM = Math.abs(offsetMin) % 60;
+        const utcLabel = 'UTC' + sign + absH + (absM ? ':' + String(absM).padStart(2, '0') : '');
+        const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        el.textContent = 'TZ: ' + utcLabel + (tzName ? ' (' + tzName.split('/').pop().replace(/_/g, ' ') + ')' : '');
+    })();
+    </script>
+</body>
+</html>

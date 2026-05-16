@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MSK // Senior Information Security Analyst</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;900&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed": "#00fc40",
+              "on-tertiary-fixed-variant": "#005c64",
+              "primary": "#9cff93",
+              "on-primary-fixed": "#00440a",
+              "inverse-surface": "#fcf8f9",
+              "surface-container-low": "#131314",
+              "inverse-primary": "#006f16",
+              "on-background": "#ffffff",
+              "on-secondary-container": "#f1f9ff",
+              "surface-dim": "#0e0e0f",
+              "surface-variant": "#262627",
+              "on-error": "#450900",
+              "on-primary-container": "#005a10",
+              "on-secondary": "#003549",
+              "tertiary-container": "#0eeafd",
+              "outline-variant": "#484849",
+              "on-surface-variant": "#adaaab",
+              "surface-container-highest": "#262627",
+              "tertiary-fixed": "#0eeafd",
+              "on-surface": "#ffffff",
+              "surface-container-lowest": "#000000",
+              "surface-container": "#1a191b",
+              "surface": "#0e0e0f",
+              "on-secondary-fixed-variant": "#005776",
+              "primary-container": "#00fc40",
+              "on-error-container": "#ffd2c8",
+              "on-tertiary-container": "#005159",
+              "error-container": "#b92902",
+              "secondary": "#00bdfd",
+              "error-dim": "#d53d18",
+              "surface-tint": "#9cff93",
+              "secondary-dim": "#00afea",
+              "surface-bright": "#2c2c2d",
+              "tertiary": "#8af2ff",
+              "inverse-on-surface": "#565556",
+              "error": "#ff7351",
+              "on-primary-fixed-variant": "#006513",
+              "on-tertiary": "#005b63",
+              "background": "#0e0e0f",
+              "outline": "#767576",
+              "primary-fixed-dim": "#00ec3b",
+              "surface-container-high": "#201f21",
+              "primary-dim": "#00ec3b",
+              "secondary-fixed-dim": "#71ceff",
+              "tertiary-dim": "#00dbec",
+              "on-secondary-fixed": "#00394f",
+              "on-tertiary-fixed": "#003d42",
+              "tertiary-fixed-dim": "#00dbec",
+              "on-primary": "#006413",
+              "secondary-fixed": "#9adaff",
+              "secondary-container": "#00668a"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Space Grotesk"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0e0e0f;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            background-image: 
+                linear-gradient(rgba(72, 72, 73, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(72, 72, 73, 0.05) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .glow-primary:hover {
+            box-shadow: 0 0 15px rgba(156, 255, 147, 0.2);
+        }
+        .terminal-text {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(156, 255, 147, 0.1);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar (The Anchor) -->
+<nav class="fixed top-0 w-full z-50 rounded-none bg-[#0e0e0f]/80 backdrop-blur-xl border-b border-[#484849]/15 flex justify-between items-center px-6 py-4 max-w-[1920px] mx-auto">
+<div class="text-2xl font-black tracking-tighter text-[#9cff93]">MSK</div>
+<div class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] uppercase tracking-widest text-sm">
+<a class="text-[#9cff93] border-b-2 border-[#9cff93] pb-1" href="#experience">Experience</a>
+<a class="text-[#adaaab] hover:text-[#ffffff] transition-colors" href="#about">About</a>
+<a class="text-[#adaaab] hover:text-[#ffffff] transition-colors" href="#skills">Skills</a>
+<a class="text-[#adaaab] hover:text-[#ffffff] transition-colors" href="#blog">Blog</a>
+<a class="text-[#adaaab] hover:text-[#ffffff] transition-colors" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#adaaab] hover:text-[#9cff93]">dark_mode</button>
+<button class="bg-primary text-on-primary font-headline font-bold py-2 px-6 uppercase text-xs tracking-widest hover:bg-primary-container transition-all active:scale-95">Resume</button>
+</div>
+</nav>
+<!-- SideNavBar (The Command Center) -->
+<aside class="fixed left-0 top-0 h-full w-20 border-r border-[#484849]/15 bg-[#131314] z-40 hidden lg:flex flex-col items-center pt-24">
+<div class="mb-12">
+<div class="w-10 h-10 border border-primary p-0.5">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Cybersecurity professional portrait in low light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF5wquRgMAaj3C-sulMROs18idG-qq4khoyHmR_Q6ifljPXa3Mjcs_0nSj9uuQQnvZyCLFP7rLV2nshTdj6e70suGRe1YeROqgLtUHiYD4TZZgs_7McjWbqZWSIq6pGMIEzbP3zU303KnBJuN94ANgRsGFCfgLROI0CqTaFo3jFmSjS_iKSAmTra2XXbc9kKECnfwFjqTk7ys71ukYmiXpI5PwVrvf0-JGiFhjiM3IeQkcJ5m2XS4F179GUBy_qJBZ1KG2ubbYvFM"/>
+</div>
+</div>
+<nav class="flex flex-col gap-2 w-full">
+<a class="text-[#9cff93] bg-[#262627] border-r-2 border-[#9cff93] flex flex-col items-center justify-center py-6 group" href="#">
+<span class="material-symbols-outlined mb-1">terminal</span>
+<span class="font-['JetBrains_Mono'] text-[10px] uppercase">Terminal</span>
+</a>
+<a class="text-[#767576] flex flex-col items-center justify-center py-6 hover:text-[#00bdfd] hover:bg-[#1a191b] transition-all" href="#">
+<span class="material-symbols-outlined mb-1">lan</span>
+<span class="font-['JetBrains_Mono'] text-[10px] uppercase">Network</span>
+</a>
+<a class="text-[#767576] flex flex-col items-center justify-center py-6 hover:text-[#00bdfd] hover:bg-[#1a191b] transition-all" href="#">
+<span class="material-symbols-outlined mb-1">security</span>
+<span class="font-['JetBrains_Mono'] text-[10px] uppercase">Security</span>
+</a>
+<a class="text-[#767576] flex flex-col items-center justify-center py-6 hover:text-[#00bdfd] hover:bg-[#1a191b] transition-all" href="#">
+<span class="material-symbols-outlined mb-1">settings_input_component</span>
+<span class="font-['JetBrains_Mono'] text-[10px] uppercase">System</span>
+</a>
+</nav>
+</aside>
+<main class="lg:ml-20 pt-20">
+<!-- Hero Section -->
+<section class="min-height-[921px] px-8 py-20 flex flex-col justify-center max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row items-center gap-12">
+<div class="flex-1 order-2 md:order-1">
+<div class="inline-flex items-center gap-2 bg-surface-container-high px-3 py-1 mb-6 border-l-2 border-primary">
+<span class="w-2 h-2 bg-primary animate-pulse"></span>
+<span class="font-label text-xs uppercase tracking-widest text-primary">Available for opportunities</span>
+</div>
+<h1 class="font-headline text-5xl md:text-8xl font-black tracking-tighter mb-4">
+                        MSK<span class="text-primary">.</span>
+</h1>
+<div class="terminal-text text-xl md:text-2xl text-secondary mb-8 border-r-2 border-secondary pr-2 inline-block animate-pulse">
+                        Sr. Information Security Analyst
+                    </div>
+<p class="text-on-surface-variant max-w-xl mb-10 text-lg leading-relaxed">
+                        Architecting digital resilience. Specializing in threat intelligence, cloud security posture, and zero-trust frameworks for mission-critical infrastructures.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 font-headline font-bold uppercase tracking-wider glow-primary transition-all">Get in Touch</button>
+<button class="border border-outline px-8 py-4 font-headline font-bold uppercase tracking-wider text-primary hover:bg-surface-container transition-all">Download CV</button>
+</div>
+</div>
+<div class="flex-none order-1 md:order-2 relative">
+<div class="w-64 h-64 md:w-96 md:h-96 border-2 border-outline-variant p-4 relative">
+<div class="absolute -top-2 -left-2 w-4 h-4 bg-primary"></div>
+<div class="absolute -bottom-2 -right-2 w-4 h-4 bg-primary"></div>
+<div class="w-full h-full bg-surface-container overflow-hidden">
+<img alt="MSK Hero" class="w-full h-full object-cover grayscale opacity-80" data-alt="High-tech visualization of a digital security expert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD17f892CAyd82doOfviZYMfBvOx9VOPXAyrMSZGxtORW-pI6aPhnyN681u2h7-2Rc6hfFMMEiY20k8yxfb9reI8KtIWopshDRwRTc1QjyUgDTlVUfhz2uPYVFzcZH49g9CxD5Jyef9_SQY_Arkjku2-pA_ojX_Im3TUmOovc4KEu_IZzVKm6PTt6ITEqldrkNEr-xVWA3BG6c6dXO2d5mbaSLF5QpwYGbOhdB2MB7iuYA8dKT9tHDt5mYn2R-VNGQczXy0DkbgrGw"/>
+</div>
+</div>
+<!-- Hero Counters -->
+<div class="absolute -bottom-10 -left-10 bg-surface-container-highest p-6 border border-outline-variant/30 hidden md:block">
+<div class="grid grid-cols-2 gap-8">
+<div>
+<div class="text-primary font-headline text-3xl font-black">08+</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-label">Years Exp</div>
+</div>
+<div>
+<div class="text-secondary font-headline text-3xl font-black">12+</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-label">Certs</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience Section -->
+<section class="bg-surface-container-low py-24 px-8 border-y border-outline-variant/15" id="experience">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16">
+<h2 class="font-headline text-4xl font-black uppercase tracking-tighter mb-2 italic">Timeline // Protocol History</h2>
+<div class="w-20 h-1 bg-primary"></div>
+</div>
+<div class="relative pl-8 md:pl-0">
+<!-- Vertical Line -->
+<div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-outline-variant/30"></div>
+<!-- Job Card 1 -->
+<div class="relative mb-16 md:w-1/2 md:pr-12 group">
+<div class="absolute left-[-36px] md:left-auto md:right-[-4px] top-6 w-8 h-8 bg-surface border-4 border-primary z-10"></div>
+<div class="bg-surface-container p-8 border border-outline-variant/20 hover:border-primary/50 transition-all cursor-pointer">
+<span class="terminal-text text-primary text-xs mb-2 block tracking-widest">2021 — PRESENT</span>
+<h3 class="font-headline text-2xl font-bold mb-1">Sr. Security Analyst</h3>
+<p class="text-secondary text-sm font-label uppercase mb-6">Cyberdyne Systems</p>
+<p class="text-on-surface-variant text-sm mb-4">Lead analyst for global SOC operations, managing incident response and threat hunting protocols.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="text-[10px] bg-surface-container-highest px-2 py-1 text-on-surface-variant uppercase font-label">SIEM</span>
+<span class="text-[10px] bg-surface-container-highest px-2 py-1 text-on-surface-variant uppercase font-label">SOAR</span>
+<span class="text-[10px] bg-surface-container-highest px-2 py-1 text-on-surface-variant uppercase font-label">Python</span>
+</div>
+<button class="flex items-center gap-2 text-xs font-label uppercase text-primary group-hover:underline">
+<span class="material-symbols-outlined text-sm">expand_more</span> 
+                                Reveal Operation Metrics
+                            </button>
+</div>
+</div>
+<!-- Job Card 2 -->
+<div class="relative mb-16 md:w-1/2 md:ml-auto md:pl-12 group">
+<div class="absolute left-[-36px] md:left-[-36px] top-6 w-8 h-8 bg-surface border-4 border-outline-variant z-10"></div>
+<div class="bg-surface-container p-8 border border-outline-variant/20 hover:border-secondary/50 transition-all cursor-pointer">
+<span class="terminal-text text-secondary text-xs mb-2 block tracking-widest">2018 — 2021</span>
+<h3 class="font-headline text-2xl font-bold mb-1">Infrastructure Specialist</h3>
+<p class="text-primary text-sm font-label uppercase mb-6">Global Defense Corp</p>
+<p class="text-on-surface-variant text-sm mb-4">Hardening critical infrastructure and implementing network-wide encryption standards.</p>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="text-[10px] bg-surface-container-highest px-2 py-1 text-on-surface-variant uppercase font-label">IAM</span>
+<span class="text-[10px] bg-surface-container-highest px-2 py-1 text-on-surface-variant uppercase font-label">NIST</span>
+<span class="text-[10px] bg-surface-container-highest px-2 py-1 text-on-surface-variant uppercase font-label">Azure</span>
+</div>
+<button class="flex items-center gap-2 text-xs font-label uppercase text-secondary group-hover:underline">
+<span class="material-symbols-outlined text-sm">expand_more</span> 
+                                Reveal Operation Metrics
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-24 px-8 max-w-7xl mx-auto" id="about">
+<div class="flex flex-col md:flex-row gap-16 items-start">
+<div class="flex-1 sticky top-32">
+<div class="relative">
+<div class="absolute -top-4 -left-4 font-headline text-8xl font-black text-outline-variant/10 z-0">BIO</div>
+<img alt="Bio Image" class="w-full grayscale z-10 relative" data-alt="Abstract cyber geometric pattern representing network layers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfjvtZyzYSIO4DRg4e4KQe7a5mDv26dSC0nR1oKV6W6t5L1bYf7FFhy1oF_bzk2PimnC54qlIguuHER2yjLhoiOnr0rE2PH_TmrJMnjLCXPhUnLwmEjC3TjQihr8EOXMqXrJd-XoU_6giPQRGQR2-G8uegn1MX7N2Pw6Fw3YPwjy5IjnK8DmjMScdR53XyJjvZctIkBzsNW9N72aAeiJNzwKTleLs_QzBPl9T5XjRZwafCOtfqDcTFI5DxriZzAqpLqchbAWDV_po"/>
+<div class="mt-8 grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-4 border-l-2 border-primary hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div class="font-label text-xs uppercase text-primary mb-1">Domain</div>
+<div class="text-sm font-bold">Cloud Security</div>
+</div>
+<div class="bg-surface-container p-4 border-l-2 border-secondary hover:bg-surface-container-highest transition-colors cursor-pointer">
+<div class="font-label text-xs uppercase text-secondary mb-1">Domain</div>
+<div class="text-sm font-bold">IAM Systems</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-1">
+<h2 class="font-headline text-4xl font-black uppercase tracking-tighter mb-8 italic">Personnel File // Core Drive</h2>
+<div class="prose prose-invert max-w-none text-on-surface-variant leading-relaxed mb-12">
+<p class="text-xl text-on-surface mb-6">I decode complexity to build impenetrable digital ecosystems.</p>
+<p>With over 8 years in the trenches of information security, my focus has evolved from perimeter defense to deep-level architectural resilience. I believe that security isn't just a department—it's the foundation of modern business continuity.</p>
+<p>Currently optimizing threat response cycles for multi-cloud environments, reducing mean time to detection (MTTD) by over 45% through automation and proactive intelligence gathering.</p>
+</div>
+<h3 class="font-label text-sm uppercase tracking-widest text-primary mb-6">Clickable Domain Nodes</h3>
+<div class="flex flex-wrap gap-4">
+<span class="border border-outline px-4 py-2 text-xs font-label uppercase hover:bg-primary hover:text-on-primary transition-all cursor-pointer">Security Operations</span>
+<span class="border border-outline px-4 py-2 text-xs font-label uppercase hover:bg-primary hover:text-on-primary transition-all cursor-pointer">Cloud Strategy</span>
+<span class="border border-outline px-4 py-2 text-xs font-label uppercase hover:bg-primary hover:text-on-primary transition-all cursor-pointer">IAM Architecture</span>
+<span class="border border-outline px-4 py-2 text-xs font-label uppercase hover:bg-primary hover:text-on-primary transition-all cursor-pointer">GRC Compliance</span>
+<span class="border border-outline px-4 py-2 text-xs font-label uppercase hover:bg-primary hover:text-on-primary transition-all cursor-pointer">Threat Intel</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section (Bento Grid) -->
+<section class="bg-surface-container-low py-24 px-8 border-y border-outline-variant/15" id="skills">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16 flex justify-between items-end">
+<div>
+<h2 class="font-headline text-4xl font-black uppercase tracking-tighter mb-2 italic">Toolkit // Technical Mastery</h2>
+<div class="w-20 h-1 bg-secondary"></div>
+</div>
+<div class="terminal-text text-[10px] text-on-surface-variant hidden md:block">SYSTEM_STATUS: ALL_MODULES_LOADED</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Cloud -->
+<div class="bg-surface-container p-8 border border-outline-variant/20 hover:border-primary/40 transition-all group">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">cloud_done</span>
+<span class="font-label text-[10px] text-on-surface-variant bg-surface-container-highest px-2 py-1">AWS / AZURE / GCP</span>
+</div>
+<h4 class="font-headline text-xl font-bold mb-4 uppercase">Cloud Security</h4>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-[10px] uppercase font-label mb-1">
+<span>Posture Management</span>
+<span class="text-primary">95%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="w-[95%] h-full bg-primary"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-[10px] uppercase font-label mb-1">
+<span>Serverless Sec</span>
+<span class="text-primary">80%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="w-[80%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Security & Compliance -->
+<div class="bg-surface-container p-8 border border-outline-variant/20 hover:border-secondary/40 transition-all">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-secondary text-4xl">verified_user</span>
+<span class="font-label text-[10px] text-on-surface-variant bg-surface-container-highest px-2 py-1">ISO / NIST / GDPR</span>
+</div>
+<h4 class="font-headline text-xl font-bold mb-4 uppercase">Compliance</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 bg-secondary"></div>
+<span class="text-sm text-on-surface-variant">Framework Alignment</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 bg-secondary"></div>
+<span class="text-sm text-on-surface-variant">Policy Orchestration</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 bg-secondary"></div>
+<span class="text-sm text-on-surface-variant">Audit Management</span>
+</div>
+</div>
+</div>
+<!-- SIEM -->
+<div class="bg-surface-container p-8 border border-outline-variant/20 hover:border-primary/40 transition-all">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-4xl">analytics</span>
+<span class="font-label text-[10px] text-on-surface-variant bg-surface-container-highest px-2 py-1">SPLUNK / ELK</span>
+</div>
+<h4 class="font-headline text-xl font-bold mb-4 uppercase">Detection &amp; SIEM</h4>
+<div class="space-y-4">
+<div class="bg-surface p-3 border border-outline-variant/20">
+<div class="text-[10px] font-label text-primary mb-1 tracking-tighter uppercase">Active Rule Engine</div>
+<div class="terminal-text text-xs">YARA / SIGMA Implementation</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section -->
+<section class="py-24 px-8 max-w-7xl mx-auto" id="projects">
+<div class="mb-16">
+<h2 class="font-headline text-4xl font-black uppercase tracking-tighter mb-2 italic">Operation Log // Key Projects</h2>
+<div class="w-20 h-1 bg-primary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Project 1 -->
+<div class="group relative bg-surface-container overflow-hidden">
+<div class="aspect-video overflow-hidden">
+<img alt="NIYAMIQ" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" data-alt="Screenshot of a complex dashboard showing server metrics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6oylYuch9ZG71q7Bq-WNHdIvOp5SBCp0_hVUoafN1OuAs_4vjypuq8EpjIlmj5ewaxEfTc5jaY9HwO_mHyeJgSUyoYqj25FS-OyYtGvx6Wm2QjttNRJ0dLxO1oDxtbZoELM480qWMiJkeRLkZBSrL1TwAPhu9OqaXFkEickU1ZITxhxz1b3nx-snkxjOtkhPxm-BeqsyeuRzYtjYU_LqZfIIlGis6LIiIy17AYhR-EU5BjnzuzJm021fVCD8R516WPSe0kqFlGKk"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline text-2xl font-bold tracking-tight">NIYAMIQ Compliance</h3>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">link</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">code</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">An automated GRC tool designed to map cloud configurations against SOC2 and HIPAA standards in real-time.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-label uppercase">Kubernetes</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-label uppercase">GoLang</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-label uppercase">Terraform</span>
+</div>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="group relative bg-surface-container overflow-hidden">
+<div class="aspect-video overflow-hidden">
+<img alt="TattvaConnect" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale group-hover:grayscale-0" data-alt="Conceptual design of interconnected nodes on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmFVyG8gQDRHOxIL-o__sxu-OTdBFBcGvJiJrjDZea_Pqd6UAl1ci2kRxA3F9jiYPlX375PzcNKgNNypjva-WWjqlFwogTIBLQHsiqlOoaBQX_6nlb2ddW8IuofhDqutibE_-488nIb0eEwVJ1ZsZyZ5L10COvRAp06afzbnj6o0GYQJ5fuaOnDPeVuNZT8QQT40w9XFhL6Gf9fOqEkM8GFzyL0I5USLQPeTIZIoJ6OXYx4fxnUIb_qjH_wCwq_aXeYGT3bS53IgU"/>
+</div>
+<div class="p-8">
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-headline text-2xl font-bold tracking-tight">TattvaConnect</h3>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">link</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer">code</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm mb-6 leading-relaxed">Secure P2P encrypted bridge for distributed IoT networks, utilizing custom noise protocol implementation.</p>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-label uppercase">Rust</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-label uppercase">MQTT</span>
+<span class="px-3 py-1 bg-surface-container-highest text-[10px] font-label uppercase">Cryptography</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Education & Certs -->
+<section class="bg-surface-container-low py-24 px-8 border-y border-outline-variant/15" id="certs">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+<div>
+<h2 class="font-headline text-4xl font-black uppercase tracking-tighter mb-8 italic">Academy // Foundations</h2>
+<div class="bg-surface-container p-8 border-l-4 border-primary">
+<span class="terminal-text text-primary text-xs mb-2 block">GRADUATED 2015</span>
+<h3 class="font-headline text-2xl font-bold mb-2">B.Tech in Computer Science</h3>
+<p class="text-on-surface-variant mb-4">National Institute of Technology</p>
+<div class="flex items-center gap-4">
+<span class="text-xs font-label bg-surface-container-highest px-3 py-1">GPA: 3.9/4.0</span>
+<span class="text-xs font-label bg-surface-container-highest px-3 py-1">Honors: Magna Cum Laude</span>
+</div>
+</div>
+</div>
+<div>
+<h2 class="font-headline text-4xl font-black uppercase tracking-tighter mb-8 italic">Certs // Validation</h2>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-4 border border-outline-variant/20 hover:border-secondary transition-all">
+<div class="text-secondary font-black font-headline mb-1">ISC2</div>
+<div class="text-xs uppercase font-label text-on-surface">CISSP Certified</div>
+</div>
+<div class="bg-surface-container p-4 border border-outline-variant/20 hover:border-primary transition-all">
+<div class="text-primary font-black font-headline mb-1">COMPTIA</div>
+<div class="text-xs uppercase font-label text-on-surface">Security+</div>
+</div>
+<div class="bg-surface-container p-4 border border-outline-variant/20 hover:border-secondary transition-all">
+<div class="text-secondary font-black font-headline mb-1">MICROSOFT</div>
+<div class="text-xs uppercase font-label text-on-surface">AZ-500 Expert</div>
+</div>
+<div class="bg-surface-container p-4 border border-outline-variant/20 hover:border-primary transition-all">
+<div class="text-primary font-black font-headline mb-1">GOOGLE</div>
+<div class="text-xs uppercase font-label text-on-surface">Cloud Architect</div>
+</div>
+</div>
+<!-- Progressing Cert -->
+<div class="mt-8">
+<div class="flex justify-between items-end mb-2">
+<div class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Active Pursuit: CCSP (Cloud Security)</div>
+<div class="text-primary font-black font-headline text-lg">70%</div>
+</div>
+<div class="w-full h-1 bg-surface-container-highest">
+<div class="w-[70%] h-full bg-primary relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-2 h-2 bg-primary animate-ping"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 px-8 max-w-7xl mx-auto" id="contact">
+<div class="flex flex-col lg:flex-row gap-20">
+<div class="lg:w-1/3">
+<h2 class="font-headline text-5xl font-black uppercase tracking-tighter mb-8 italic leading-[0.9]">Initialize<br/>Direct<br/>Link</h2>
+<div class="space-y-6">
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant group-hover:border-primary transition-all">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<div>
+<div class="text-[10px] uppercase font-label text-on-surface-variant">Secure Mail</div>
+<div class="text-on-surface font-bold">msk@sentinel.proto</div>
+</div>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant group-hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+</div>
+<div>
+<div class="text-[10px] uppercase font-label text-on-surface-variant">Base Location</div>
+<div class="text-on-surface font-bold">Chicago, IL // US_EAST_1</div>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">schedule</span>
+</div>
+<div>
+<div class="text-[10px] uppercase font-label text-on-surface-variant">Latency Response</div>
+<div class="text-on-surface font-bold">&lt; 4 Hours</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:w-2/3">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="relative group">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-secondary focus:ring-0 text-on-surface font-label py-4 placeholder:text-outline-variant" placeholder="IDENTITY" type="text"/>
+<div class="absolute bottom-0 left-0 h-0.5 bg-secondary w-0 group-focus-within:w-full transition-all duration-300"></div>
+</div>
+<div class="relative group">
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-secondary focus:ring-0 text-on-surface font-label py-4 placeholder:text-outline-variant" placeholder="COMMS_CHANNEL (EMAIL)" type="email"/>
+<div class="absolute bottom-0 left-0 h-0.5 bg-secondary w-0 group-focus-within:w-full transition-all duration-300"></div>
+</div>
+</div>
+<div class="relative group">
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant focus:border-secondary focus:ring-0 text-on-surface font-label py-4 placeholder:text-outline-variant resize-none" placeholder="ENCRYPTED_MESSAGE_PAYLOAD" rows="4"></textarea>
+<div class="absolute bottom-0 left-0 h-0.5 bg-secondary w-0 group-focus-within:w-full transition-all duration-300"></div>
+</div>
+<button class="bg-primary text-on-primary font-headline font-bold px-12 py-5 uppercase tracking-[0.2em] hover:bg-primary-container transition-all flex items-center gap-4">
+                            Establish Connection
+                            <span class="material-symbols-outlined">send</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0e0e0f] border-t border-[#484849]/15 py-12 px-8 flex flex-col md:flex-row justify-between items-start gap-8 w-full">
+<div class="space-y-4">
+<div class="text-[#9cff93] font-bold font-['JetBrains_Mono'] text-[12px]">© 2024 MSK // PROTOCOL SENTINEL</div>
+<div class="flex gap-6 text-[#adaaab] font-['JetBrains_Mono'] text-[12px]">
+<a class="hover:text-[#ffffff] transition-colors" href="#">GitHub</a>
+<a class="hover:text-[#ffffff] transition-colors" href="#">LinkedIn</a>
+<a class="hover:text-[#ffffff] transition-colors" href="#">Documentation</a>
+<a class="hover:text-[#ffffff] transition-colors" href="#">System Status</a>
+</div>
+</div>
+<!-- Timezones HUD -->
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<div class="bg-surface-container px-3 py-2 border border-outline-variant/10">
+<div class="text-[8px] font-label text-on-surface-variant uppercase">EST</div>
+<div class="terminal-text text-[10px] text-primary">14:23:45</div>
+</div>
+<div class="bg-surface-container px-3 py-2 border border-outline-variant/10">
+<div class="text-[8px] font-label text-on-surface-variant uppercase">PST</div>
+<div class="terminal-text text-[10px] text-primary">11:23:45</div>
+</div>
+<div class="bg-surface-container px-3 py-2 border border-outline-variant/10">
+<div class="text-[8px] font-label text-on-surface-variant uppercase">IST</div>
+<div class="terminal-text text-[10px] text-primary">23:53:45</div>
+</div>
+<div class="bg-surface-container px-3 py-2 border border-outline-variant/10">
+<div class="text-[8px] font-label text-on-surface-variant uppercase">CST</div>
+<div class="terminal-text text-[10px] text-primary">13:23:45</div>
+</div>
+<div class="bg-surface-container px-3 py-2 border border-outline-variant/10">
+<div class="text-[8px] font-label text-on-surface-variant uppercase">GMT</div>
+<div class="terminal-text text-[10px] text-primary">19:23:45</div>
+</div>
+</div>
+</footer>
+<!-- WhatsApp FAB -->
+<a class="fixed bottom-8 right-8 w-14 h-14 bg-primary text-on-primary flex items-center justify-center rounded-none z-50 hover:bg-primary-container transition-all active:scale-90 shadow-2xl" href="#">
+<svg class="w-8 h-8 fill-current" viewbox="0 0 24 24">
+<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.417-.003 6.557-5.338 11.892-11.893 11.892-1.997-.001-3.951-.5-5.688-1.448l-6.305 1.652zm6.599-3.835c1.524.904 3.013 1.381 4.647 1.382 5.313 0 9.635-4.321 9.638-9.634.002-2.573-1.002-4.991-2.827-6.816-1.825-1.825-4.243-2.83-6.817-2.832-5.313 0-9.635 4.322-9.638 9.635-.001 1.761.477 3.481 1.384 5.01l-1.033 3.77 3.846-1.009v-.006zm9.754-6.781c-.269-.135-1.595-.786-1.842-.875-.246-.089-.425-.135-.604.135-.179.27-.694.875-.851 1.056-.156.181-.313.203-.583.068-.269-.135-1.138-.419-2.167-1.338-.801-.715-1.342-1.599-1.499-1.869-.156-.27-.017-.417.118-.552.121-.121.269-.315.404-.473.134-.158.18-.27.269-.45.089-.181.045-.338-.022-.473-.067-.135-.604-1.455-.827-1.996-.218-.523-.456-.452-.627-.46l-.532-.01c-.183 0-.482.068-.734.338-.252.27-.963.941-.963 2.292 0 1.352.983 2.658 1.121 2.838.138.18 1.936 2.956 4.688 4.145.655.283 1.166.452 1.565.578.658.209 1.258.18 1.732.11.528-.079 1.595-.651 1.82-1.279.224-.628.224-1.166.157-1.278-.067-.113-.246-.181-.516-.316z"></path>
+</svg>
+</a>
+<!-- Background Grid Logic Overlays -->
+<div class="fixed inset-0 pointer-events-none opacity-20 z-[-1]">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface-container-low to-transparent"></div>
+<div class="absolute top-0 left-[20%] w-px h-full bg-outline-variant/20"></div>
+<div class="absolute top-0 left-[80%] w-px h-full bg-outline-variant/20"></div>
+</div>
+</body></html>

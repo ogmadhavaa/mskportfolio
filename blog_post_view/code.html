@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Architect | Technical Blog</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#393939",
+              "surface-tint": "#7ad0ff",
+              "tertiary": "#00e3f1",
+              "surface-dim": "#131313",
+              "on-secondary-container": "#dcb7ff",
+              "tertiary-container": "#00c5d1",
+              "on-tertiary": "#00363a",
+              "on-secondary": "#480081",
+              "on-primary-fixed-variant": "#004c69",
+              "on-primary-container": "#004a65",
+              "error": "#ffb4ab",
+              "on-error": "#690005",
+              "inverse-on-surface": "#303030",
+              "surface-variant": "#353535",
+              "background": "#131313",
+              "outline-variant": "#3d4850",
+              "on-error-container": "#ffdad6",
+              "primary-container": "#00bfff",
+              "primary-fixed": "#c3e8ff",
+              "on-tertiary-fixed-variant": "#004f54",
+              "on-tertiary-container": "#004d52",
+              "error-container": "#93000a",
+              "primary": "#8fd6ff",
+              "on-background": "#e2e2e2",
+              "inverse-primary": "#00668a",
+              "secondary": "#dcb8ff",
+              "surface-container-low": "#1b1b1b",
+              "on-primary-fixed": "#001e2c",
+              "inverse-surface": "#e2e2e2",
+              "on-secondary-fixed": "#2c0051",
+              "surface-container-highest": "#353535",
+              "surface-container-lowest": "#0e0e0e",
+              "on-surface": "#e2e2e2",
+              "tertiary-fixed": "#7df4ff",
+              "on-tertiary-fixed": "#002022",
+              "surface-container": "#1f1f1f",
+              "secondary-container": "#7701d0",
+              "on-secondary-fixed-variant": "#6700b5",
+              "surface": "#131313",
+              "secondary-fixed": "#efdbff",
+              "tertiary-fixed-dim": "#00dbe9",
+              "on-primary": "#003549",
+              "outline": "#87929b",
+              "surface-container-high": "#2a2a2a",
+              "primary-fixed-dim": "#7ad0ff",
+              "on-surface-variant": "#bcc8d1",
+              "secondary-fixed-dim": "#dcb8ff"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::selection {
+            background-color: #00bfff;
+            color: #001e2c;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#131313]/60 backdrop-blur-xl shadow-[0_20px_40px_rgba(0,0,0,0.4)]">
+<div class="flex justify-between items-center h-16 px-8 max-w-7xl mx-auto">
+<div class="text-xl font-black tracking-tighter text-[#00BFFF] font-['Space_Grotesk']">
+                Digital Architect
+            </div>
+<div class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] font-bold tracking-tight">
+<a class="text-[#00BFFF] border-b-2 border-[#00BFFF] pb-1 hover:text-[#8fd6ff] transition-colors duration-200" href="#">Articles</a>
+<a class="text-[#bcc8d1] hover:text-[#8fd6ff] transition-colors duration-200" href="#">Projects</a>
+<a class="text-[#bcc8d1] hover:text-[#8fd6ff] transition-colors duration-200" href="#">Stack</a>
+<a class="text-[#bcc8d1] hover:text-[#8fd6ff] transition-colors duration-200" href="#">Archive</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex gap-4 text-[#bcc8d1]">
+<span class="material-symbols-outlined cursor-pointer hover:text-[#8fd6ff] transition-colors">rss_feed</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-[#8fd6ff] transition-colors">terminal</span>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary-container px-5 py-1.5 rounded-md font-['Inter'] font-bold text-xs uppercase tracking-widest scale-95 active:scale-90 transition-transform">
+                    Login
+                </button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-24 px-8 max-w-7xl mx-auto grid grid-cols-12 gap-x-12">
+<!-- Post Header: Editorial Asymmetry -->
+<header class="col-span-12 mb-20">
+<div class="flex flex-col gap-6 max-w-4xl">
+<div class="flex items-center gap-4 font-mono text-[10px] tracking-[0.2em] text-tertiary uppercase">
+<span>Engineering</span>
+<span class="w-8 h-px bg-outline-variant/30"></span>
+<span>March 14, 2024</span>
+</div>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter leading-[0.9] text-on-surface">
+                    Architecting <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-tertiary">Resilient Systems</span> for Scale.
+                </h1>
+<p class="font-body text-xl text-on-surface-variant leading-relaxed font-light">
+                    A deep dive into the structural foundations of distributed state management and the evolution of reactive micro-frontends in high-traffic environments.
+                </p>
+<div class="flex items-center gap-4 mt-4">
+<img class="w-12 h-12 rounded-full grayscale border border-outline-variant/20 shadow-lg" data-alt="Close up portrait of a male software architect" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlng2kq31Fe9lD0E14y1vQadBWFig6lEGtgZ1tpWdn6L1FmTV61M6chJ8oECIN-KJOpKJLuaO_Ai-9eWTknbVFG_0EiDaDRwf1Unm4F6fgyr6PpwnEIGCwWhdDgNACxPVf52G7WE_2Eg-oK_qKpZeFO_lPlr1mxlGZcHL6dT97Ri8PQvE_TC7ewyrMdr0575oH4_xSzOMMXiZTS7TEIH8--Kg2nHUkQX7O-nEjM1rgeJdrgoeF-ltMJEkkxxsr9MdyMaBHmq8apZU"/>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-sm">Alex Thorne</span>
+<span class="font-mono text-[10px] text-on-surface-variant uppercase tracking-widest">Principal Engineer</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<article class="col-span-12 lg:col-span-8 flex flex-col gap-12">
+<!-- Hero Image with Bleed -->
+<div class="relative w-full aspect-[21/9] overflow-hidden rounded-xl border border-outline-variant/10">
+<img class="w-full h-full object-cover" data-alt="Blue digital networking data streams abstract visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBuBq3cPrUMIISc1zV-SJqDnoZixdLGCig1up-SWgF7tilv_tGJa7v1XpNZ0xyKVlQ5XkmjUcclvdqkNTarusbolddokClUJ30RZ1_DKbWgbYGTil21jwViPITuLf-xQGfh5q99bGgaeadCg98XbdqP0syE7I0xrlAS_WDIS1qyY0lkr15L_4cv44uKT58UdQjZQ4jZ4TwYcxDDSny1zPHAA8MaIZKA2X2_wCeaIGjEpkQ-TSWE7G_sENGpWbpxk-G9_PVpJCw3_0g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-dim/80 to-transparent"></div>
+</div>
+<!-- Typography & Content -->
+<section class="space-y-8 text-on-surface-variant leading-relaxed text-lg font-light max-w-3xl">
+<p>
+                    In the modern landscape of digital architecture, the line between front-end performance and back-end orchestration is increasingly blurred. As we move toward more decentralized systems, the necessity for <strong class="text-on-surface font-medium">idempotency</strong> and <strong class="text-on-surface font-medium">eventual consistency</strong> becomes the bedrock of every decision we make.
+                </p>
+<h2 class="font-headline text-3xl font-bold text-on-surface pt-4">The Logic of State Propagation</h2>
+<p>
+                    Traditional state management often fails at scale because it treats the UI as a static observer rather than a reactive participant. By implementing a transactional state layer, we can ensure that every interaction is traceable and revertible.
+                </p>
+<!-- Code Block -->
+<div class="bg-surface-container-lowest rounded-lg border border-outline-variant/20 overflow-hidden my-12">
+<div class="flex items-center justify-between px-4 py-2 bg-surface-container-low border-b border-outline-variant/10">
+<span class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">state-orchestrator.ts</span>
+<span class="material-symbols-outlined text-sm text-outline cursor-pointer hover:text-primary">content_copy</span>
+</div>
+<pre class="p-6 font-mono text-sm overflow-x-auto leading-relaxed text-tertiary-fixed-dim"><code><span class="text-secondary">interface</span> <span class="text-primary">ArchitecturalState</span> {
+  nodes: NodeRegistry;
+  entropy: <span class="text-secondary">number</span>;
+}
+
+<span class="text-on-surface-variant">// Propagate changes through the high-speed bus</span>
+<span class="text-secondary">export const</span> <span class="text-primary-container">propagate</span> = (delta: Delta): <span class="text-secondary">void</span> =&gt; {
+  <span class="text-secondary">const</span> sequence = Bus.<span class="text-primary-container">next</span>();
+  <span class="text-secondary">try</span> {
+    Engine.<span class="text-primary-container">commit</span>(delta, sequence);
+    <span class="text-on-tertiary-fixed-variant">// Log transactional success</span>
+  } <span class="text-secondary">catch</span> (e) {
+    Rollback.<span class="text-primary-container">trigger</span>(sequence);
+  }
+};</code></pre>
+</div>
+<p>
+                    This approach minimizes "ghost updates" where the UI reflects a state that has not yet been persisted to the database. In the Architect's workflow, every bit must have a known origin and a clear destination.
+                </p>
+<!-- Inline Asymmetric Image -->
+<div class="grid grid-cols-2 gap-4 my-16">
+<div class="col-span-1 rounded-lg overflow-hidden border border-outline-variant/10 h-64">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Technical hardware components and circuit boards neon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLjEKJbM39HD4hjsLxFwxOQTJiWdGmlR2Vgka4PEV5ejmeLU-N_f4U4NMufLzgNBSaVidhNTGOEwwyTp-a1SEHyrJg7frpt055NhtEZI8rHqgjirGYq8Gb_1IBS7p9fVHOFqqheocXmKOYqlouXhli_kK7UXN3OsfFR3H9HbiD_3lNHuDR0a9-18RoQmbwg6LzhVis7ob1rVyFMqhpYp7PG14aRfaqeo27ZYQllKeU-iisnHTKq_ouNjBfbwdi9rRY1Qh5pCBc5As"/>
+</div>
+<div class="col-span-1 flex flex-col justify-end gap-4 p-4">
+<span class="font-mono text-[9px] text-tertiary uppercase tracking-[0.3em]">Fig 1.2 — Hardware Abstraction</span>
+<p class="text-sm italic">The physical layer often dictates the constraints of our virtual state machines.</p>
+</div>
+</div>
+<p>
+                    Concluding this exploration, we must remember that the most beautiful architectures are those that remain invisible to the user while performing under extreme pressure. We build in silence, but the performance speaks volumes.
+                </p>
+</section>
+</article>
+<!-- Sidebar: Tonal Depth & Recessed Cards -->
+<aside class="hidden lg:col-span-4 lg:flex flex-col gap-12">
+<!-- Author Profile Card -->
+<div class="bg-surface-container-low p-8 rounded-xl border border-outline-variant/5">
+<h3 class="font-headline font-extrabold text-xs uppercase tracking-widest text-primary mb-6">About The Architect</h3>
+<div class="space-y-4">
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                        Alex Thorne focuses on the intersection of human-computer interaction and low-latency systems. Currently building the next generation of cloud infrastructure at Digital Architect.
+                    </p>
+<div class="pt-4 flex gap-4">
+<a class="text-on-surface hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-lg">terminal</span></a>
+<a class="text-on-surface hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-lg">public</span></a>
+<a class="text-on-surface hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-lg">alternate_email</span></a>
+</div>
+</div>
+</div>
+<!-- Related Posts Bento -->
+<div class="flex flex-col gap-6">
+<h3 class="font-headline font-extrabold text-xs uppercase tracking-widest text-on-surface-variant">Recommended Reading</h3>
+<div class="group bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 p-6 rounded-lg border border-outline-variant/5 cursor-pointer">
+<span class="font-mono text-[9px] text-tertiary uppercase tracking-widest mb-2 block">Database Theory</span>
+<h4 class="font-headline font-bold text-lg group-hover:text-primary transition-colors mb-2">The Fallacy of NoSQL in Enterprise</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">Revisiting relational schemas for complex data structures in 2024...</p>
+</div>
+<div class="group bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 p-6 rounded-lg border border-outline-variant/5 cursor-pointer">
+<span class="font-mono text-[9px] text-tertiary uppercase tracking-widest mb-2 block">Security</span>
+<h4 class="font-headline font-bold text-lg group-hover:text-primary transition-colors mb-2">Zero-Trust in Micro-frontends</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">Securing the perimeter when the perimeter is everywhere...</p>
+</div>
+<div class="group bg-surface-container-low hover:bg-surface-container-high transition-all duration-300 p-6 rounded-lg border border-outline-variant/5 cursor-pointer">
+<span class="font-mono text-[9px] text-tertiary uppercase tracking-widest mb-2 block">UX Engineering</span>
+<h4 class="font-headline font-bold text-lg group-hover:text-primary transition-colors mb-2">Cognitive Load &amp; Code Review</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2">The psychological impact of messy repositories on team velocity...</p>
+</div>
+</div>
+<!-- Newsletter Box -->
+<div class="bg-gradient-to-br from-surface-container-high to-surface-dim p-8 rounded-xl border border-primary/20">
+<h3 class="font-headline font-bold text-xl mb-2">Stay Synchronized</h3>
+<p class="text-sm text-on-surface-variant mb-6">Bi-weekly insights on systems architecture delivered to your terminal.</p>
+<div class="space-y-3">
+<input class="w-full bg-surface-container-lowest border-none border-b-2 border-tertiary/30 focus:border-tertiary focus:ring-0 text-sm font-mono p-3" placeholder="email@architecture.io" type="email"/>
+<button class="w-full bg-primary text-on-primary-container py-3 font-headline font-bold uppercase tracking-widest text-xs hover:bg-primary-container transition-colors">Subscribe</button>
+</div>
+</div>
+</aside>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-[#131313] border-t border-[#ffffff0a] mt-24">
+<div class="w-full py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-6 max-w-7xl mx-auto">
+<div class="flex flex-col gap-2">
+<div class="text-lg font-bold font-['Space_Grotesk'] text-[#00BFFF]">Digital Architect</div>
+<p class="font-['Inter'] text-sm text-[#bcc8d1]">© 2024 Digital Architect. Engineered with precision.</p>
+</div>
+<div class="flex gap-8 font-['Inter'] text-sm">
+<a class="text-[#bcc8d1] hover:text-white underline underline-offset-4 transition-opacity opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="text-[#bcc8d1] hover:text-white underline underline-offset-4 transition-opacity opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="text-[#bcc8d1] hover:text-white underline underline-offset-4 transition-opacity opacity-80 hover:opacity-100" href="#">Github</a>
+<a class="text-[#bcc8d1] hover:text-white underline underline-offset-4 transition-opacity opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+<!-- SideNavBar (Mobile / Floating) -->
+<div class="hidden lg:flex flex-col w-64 fixed left-0 top-0 h-screen py-8 bg-[#1b1b1b] border-r border-[#ffffff15] z-40 transform -translate-x-full transition-all duration-300 ease-in-out hover:translate-x-0">
+<div class="px-6 mb-12">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary-container"></div>
+<div>
+<div class="font-headline font-bold text-sm">The Engineer</div>
+<div class="font-mono text-[8px] text-on-surface-variant uppercase tracking-widest">Building in Silence</div>
+</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 px-6 py-3 text-[#00BFFF] bg-[#2a2a2a] rounded-r-full font-['JetBrains_Mono'] text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-lg">bolt</span> Latest
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#bcc8d1] hover:bg-[#2a2a2a] hover:text-white font-['JetBrains_Mono'] text-xs uppercase tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined text-lg">menu_book</span> Tutorials
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#bcc8d1] hover:bg-[#2a2a2a] hover:text-white font-['JetBrains_Mono'] text-xs uppercase tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined text-lg">layers</span> Architecture
+            </a>
+<a class="flex items-center gap-4 px-6 py-3 text-[#bcc8d1] hover:bg-[#2a2a2a] hover:text-white font-['JetBrains_Mono'] text-xs uppercase tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined text-lg">code</span> Snippets
+            </a>
+</div>
+<div class="px-6 border-t border-outline-variant/10 pt-8 flex flex-col gap-2">
+<a class="flex items-center gap-4 py-2 text-[#bcc8d1] hover:text-white font-['JetBrains_Mono'] text-xs uppercase tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined text-lg">settings</span> Settings
+            </a>
+<a class="flex items-center gap-4 py-2 text-[#bcc8d1] hover:text-white font-['JetBrains_Mono'] text-xs uppercase tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined text-lg">help_outline</span> Support
+            </a>
+</div>
+</div>
+</body></html>
